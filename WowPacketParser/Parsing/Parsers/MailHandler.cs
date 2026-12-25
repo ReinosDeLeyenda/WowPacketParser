@@ -1,4 +1,5 @@
 using WowPacketParser.Enums;
+using WowPacketParser.Enums.Version;
 using WowPacketParser.Misc;
 
 namespace WowPacketParser.Parsing.Parsers
@@ -25,7 +26,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Mailbox GUID");
             packet.ReadUInt32("Mail Id");
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_0_6_13596)) // need correct version
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_0_6_13596) && packet.Opcode == Opcodes.GetOpcode(Opcode.CMSG_MAIL_TAKE_MONEY, Direction.ClientToServer)) // need correct version
                 packet.ReadUInt64("Money");
         }
 
