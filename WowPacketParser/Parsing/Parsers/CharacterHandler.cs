@@ -90,10 +90,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadCString("New Name");
             packet.ReadByteE<Gender>("Gender");
             packet.ReadByte("Skin");
-            packet.ReadByte("Face");
-            packet.ReadByte("Hair Style");
             packet.ReadByte("Hair Color");
+            packet.ReadByte("Hair Style");
             packet.ReadByte("Facial Hair");
+            packet.ReadByte("Face");
         }
 
         [Parser(Opcode.SMSG_CHAR_CUSTOMIZE)]
