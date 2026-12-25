@@ -606,7 +606,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("GUID");
             if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545)
-                || ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595))
+                || ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595) || ClientVersion.Build == ClientVersionBuild.V4_3_2_15211)
                 packet.ReadByte("Tab Id");
             packet.ReadBool("Full Slot List"); // false = only slots updated in last operation are shown. True = all slots updated
         }
