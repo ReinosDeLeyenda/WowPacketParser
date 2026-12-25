@@ -21,6 +21,21 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_MINIGAME_MOVE, 0x6D23},
+            {Opcode.CMSG_SELL_ITEM, 0x25ED},
+            {Opcode.CMSG_PET_RENAME, 0x2DA5},
+            {Opcode.CMSG_GM_TICKET_UPDATE_TEXT, 0x4D33},
+            {Opcode.CMSG_CANCEL_TEMP_ENCHANTMENT, 0x65F1},
+            {Opcode.CMSG_GUILD_BANK_UPDATE_TAB, 0x2D7F},
+            {Opcode.CMSG_GUILD_BANK_WITHDRAW_MONEY, 0x2D39},
+            {Opcode.CMSG_GUILD_BANK_DEPOSIT_MONEY, 0x0DEF},
+            {Opcode.CMSG_TRAINER_BUY_SPELL, 0x4D57},
+            {Opcode.CMSG_GROUP_UNINVITE_GUID, 0x6D05},
+            {Opcode.CMSG_STAND_STATE_CHANGE, 0x2551},
+            {Opcode.CMSG_SET_FACTION_AT_WAR, 0x2567},
+            {Opcode.CMSG_SET_FACTION_INACTIVE, 0x0D6B},
+            {Opcode.CMSG_SET_WATCHED_FACTION, 0x059D},
+            {Opcode.CMSG_SPIRIT_HEALER_ACTIVATE, 0x2557},
             {Opcode.CMSG_SET_ASSISTANT_LEADER, 0x6DF5},
             {Opcode.CMSG_ARENA_TEAM_REMOVE, 0x6DDF},
             {Opcode.CMSG_RESET_INSTANCES, 0x6DD9},
@@ -159,6 +174,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> MiscOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.MSG_PARTY_ASSIGNMENT, 0x45C5},
+            {Opcode.MSG_RAID_TARGET_UPDATE, 0x6DF7},
+            {Opcode.MSG_TALENT_WIPE_CONFIRM, 0x4D5F},
             {Opcode.MSG_SET_RAID_DIFFICULTY, 0x4D4D},
             {Opcode.MSG_SET_DUNGEON_DIFFICULTY, 0x2597},
             {Opcode.MSG_PETITION_RENAME, 0x0591},
