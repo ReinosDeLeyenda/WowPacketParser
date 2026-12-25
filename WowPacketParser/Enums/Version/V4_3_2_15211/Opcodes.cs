@@ -21,6 +21,11 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_SET_PLAYER_DECLINED_NAMES, 0x0D01},
+            {Opcode.CMSG_CALENDAR_CONTEXT_EVENT_SIGNUP, 0x0D05},
+            {Opcode.CMSG_CANCEL_CAST, 0x4511},
+            {Opcode.CMSG_TOTEM_DESTROYED, 0x2DC3},
+            {Opcode.CMSG_TUTORIAL_FLAG, 0x0585},
             {Opcode.CMSG_OPENING_CINEMATIC, 0x0D6F},
             {Opcode.CMSG_SIGN_PETITION, 0x6D8F},
             {Opcode.CMSG_SET_PRIMARY_TALENT_TREE, 0x0543},
