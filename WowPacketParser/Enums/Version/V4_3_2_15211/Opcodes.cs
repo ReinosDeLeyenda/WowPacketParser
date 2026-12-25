@@ -21,6 +21,26 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_SET_ASSISTANT_LEADER, 0x6DF5},
+            {Opcode.CMSG_ARENA_TEAM_REMOVE, 0x6DDF},
+            {Opcode.CMSG_RESET_INSTANCES, 0x6DD9},
+            {Opcode.CMSG_QUEST_CONFIRM_ACCEPT, 0x6DC3},
+            {Opcode.CMSG_ARENA_TEAM_ROSTER, 0x6D25},
+            {Opcode.CMSG_PUSH_QUEST_TO_PARTY, 0x65ED},
+            {Opcode.CMSG_HEARTH_AND_RESURRECT, 0x65C9},
+            {Opcode.CMSG_GROUP_SET_LEADER, 0x650D},
+            {Opcode.CMSG_SET_CONTACT_NOTES, 0x051F},
+            {Opcode.CMSG_ARENA_TEAM_LEAVE, 0x4DF1},
+            {Opcode.CMSG_ARENA_TEAM_LEADER, 0x4587},
+            {Opcode.CMSG_SET_SAVED_INSTANCE_EXTEND, 0x454D},
+            {Opcode.CMSG_INSPECT, 0x453B},
+            {Opcode.CMSG_CONTACT_LIST, 0x2D87},
+            {Opcode.CMSG_RECLAIM_CORPSE, 0x25A3},
+            {Opcode.CMSG_ARENA_TEAM_DISBAND, 0x0DE1},
+            {Opcode.CMSG_EJECT_PASSENGER, 0x0D3B},
+            {Opcode.CMSG_QUERY_QUESTS_COMPLETED, 0x05A1},
+            {Opcode.CMSG_DESTROY_ITEM, 0x0595},
+            {Opcode.CMSG_SET_TITLE, 0x0579},
             {Opcode.CMSG_ACCEPT_LEVEL_GRANT, 0x0D33},
             {Opcode.CMSG_ACTIVATE_TAXI, 0x4DF9},
             {Opcode.CMSG_ACTIVATE_TAXI_EXPRESS, 0x4D0F},
@@ -139,6 +159,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> MiscOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.MSG_SET_RAID_DIFFICULTY, 0x4D4D},
+            {Opcode.MSG_SET_DUNGEON_DIFFICULTY, 0x2597},
+            {Opcode.MSG_PETITION_RENAME, 0x0591},
             {Opcode.MSG_MOVE_HEARTBEAT, 0x2B81},
             {Opcode.MSG_TABARDVENDOR_ACTIVATE, 0x05FB}
         };
