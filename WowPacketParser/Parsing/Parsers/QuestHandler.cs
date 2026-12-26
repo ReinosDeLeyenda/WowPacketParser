@@ -1023,7 +1023,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("GUID");
             packet.ReadUInt32<QuestId>("Quest ID");
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_0_15005) && ClientVersion.RemovedInVersion(ClientVersionBuild.V4_3_4_15595)) // remove confirmed for 434
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_0_15005) && ClientVersion.RemovedInVersion(ClientVersionBuild.V4_3_4_15595) && ClientVersion.Build != ClientVersionBuild.V4_3_2_15211) // remove confirmed for 434
                 packet.ReadUInt32("Unk UInt32");
         }
 
