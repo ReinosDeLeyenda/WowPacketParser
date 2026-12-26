@@ -154,6 +154,8 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_POWER_UPDATE, 0x0D51},
+            {Opcode.SMSG_AURA_UPDATE_ALL, 0x4D91},
             {Opcode.SMSG_AI_REACTION, 0x6D5B},
             {Opcode.SMSG_SPELL_HEAL_LOG, 0x0D1D},
             {Opcode.SMSG_ATTACK_STOP, 0x2D4D},
