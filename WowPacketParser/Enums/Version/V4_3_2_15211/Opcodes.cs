@@ -21,6 +21,10 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_LOOT_RELEASE, 0x0549},
+            {Opcode.CMSG_LOOT_MONEY, 0x459D},
+            {Opcode.CMSG_AUTOSTORE_LOOT_ITEM, 0x4D31},
+            {Opcode.CMSG_LOOT_UNIT, 0x0D21},
             {Opcode.CMSG_QUEST_POI_QUERY, 0x0555},
             {Opcode.CMSG_QUERY_QUEST_INFO, 0x4535},
             {Opcode.CMSG_QUEST_GIVER_STATUS_QUERY, 0x4D4B},
@@ -157,6 +161,10 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_LOOT_RELEASE, 0x653F},
+            {Opcode.SMSG_LOOT_MONEY_NOTIFY, 0x2D03},
+            {Opcode.SMSG_LOOT_REMOVED, 0x2DBB},
+            {Opcode.SMSG_LOOT_RESPONSE, 0x0DFD},
             {Opcode.SMSG_QUEST_GIVER_STATUS_MULTIPLE, 0x2DB7},
             {Opcode.SMSG_QUEST_GIVER_STATUS, 0x2D7B},
             {Opcode.SMSG_SPELL_COOLDOWN, 0x2553},
