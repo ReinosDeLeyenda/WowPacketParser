@@ -154,6 +154,10 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_SPELL_COOLDOWN, 0x2553},
+            {Opcode.SMSG_SPELL_FAILED_OTHER, 0x6D83},
+            {Opcode.SMSG_SPELL_FAILURE, 0x4DE7},
+            {Opcode.SMSG_CAST_FAILED, 0x2545},
             {Opcode.SMSG_POWER_UPDATE, 0x0D51},
             {Opcode.SMSG_AURA_UPDATE_ALL, 0x4D91},
             {Opcode.SMSG_AI_REACTION, 0x6D5B},
@@ -235,6 +239,8 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> MiscOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.MSG_CHANNEL_UPDATE, 0x4D9D},
+            {Opcode.MSG_CHANNEL_START, 0x4DD3},
             {Opcode.MSG_PARTY_ASSIGNMENT, 0x45C5},
             {Opcode.MSG_RAID_TARGET_UPDATE, 0x6DF7},
             {Opcode.MSG_TALENT_WIPE_CONFIRM, 0x4D5F},
