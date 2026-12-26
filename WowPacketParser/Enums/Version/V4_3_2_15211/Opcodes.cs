@@ -21,6 +21,21 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_MOVE_SET_RUN_MODE, 0x01A4},
+            {Opcode.CMSG_MOVE_SET_WALK_MODE, 0x2961},
+            {Opcode.CMSG_MOVE_FALL_LAND, 0x0381},
+            {Opcode.CMSG_MOVE_JUMP, 0x0904},
+            {Opcode.CMSG_MOVE_STOP_TURN, 0x2161},
+            {Opcode.CMSG_MOVE_START_TURN_RIGHT, 0x0161},
+            {Opcode.CMSG_MOVE_START_TURN_LEFT, 0x01C1},
+            {Opcode.CMSG_MOVE_STOP_STRAFE, 0x0920},
+            {Opcode.CMSG_MOVE_START_STRAFE_RIGHT, 0x29E4},
+            {Opcode.CMSG_MOVE_START_STRAFE_LEFT, 0x23E4},
+            {Opcode.CMSG_MOVE_STOP, 0x0325},
+            {Opcode.CMSG_MOVE_START_BACKWARD, 0x0361},
+            {Opcode.CMSG_MOVE_START_FORWARD, 0x2905},
+            {Opcode.CMSG_MOVE_SET_FACING, 0x2325},
+            {Opcode.CMSG_MOVE_HEARTBEAT, 0x2B81},
             {Opcode.CMSG_ZONEUPDATE, 0x4563},
             {Opcode.CMSG_SET_SELECTION, 0x2D41},
             {Opcode.CMSG_QUEST_GIVER_REQUEST_REWARD, 0x0D2D},
