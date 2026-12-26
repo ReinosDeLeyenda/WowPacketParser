@@ -21,6 +21,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_QUEST_POI_QUERY, 0x0555},
+            {Opcode.CMSG_QUERY_QUEST_INFO, 0x4535},
+            {Opcode.CMSG_QUEST_GIVER_STATUS_QUERY, 0x4D4B},
             {Opcode.CMSG_ATTACK_SWING, 0x6D35},
             {Opcode.CMSG_TIME_SYNC_RESPONSE, 0x03C1},
             {Opcode.CMSG_PING, 0x404A},
@@ -154,6 +157,8 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_QUEST_GIVER_STATUS_MULTIPLE, 0x2DB7},
+            {Opcode.SMSG_QUEST_GIVER_STATUS, 0x2D7B},
             {Opcode.SMSG_SPELL_COOLDOWN, 0x2553},
             {Opcode.SMSG_SPELL_FAILED_OTHER, 0x6D83},
             {Opcode.SMSG_SPELL_FAILURE, 0x4DE7},
