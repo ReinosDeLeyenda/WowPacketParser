@@ -21,6 +21,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_ATTACK_SWING, 0x6D35},
+            {Opcode.CMSG_TIME_SYNC_RESPONSE, 0x03C1},
+            {Opcode.CMSG_PING, 0x404A},
             {Opcode.CMSG_MOVE_SET_RUN_MODE, 0x01A4},
             {Opcode.CMSG_MOVE_SET_WALK_MODE, 0x2961},
             {Opcode.CMSG_MOVE_FALL_LAND, 0x0381},
@@ -151,6 +154,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_ATTACK_START, 0x6DF9},
+            {Opcode.SMSG_TIME_SYNC_REQUEST, 0x0C20},
+            {Opcode.SMSG_PONG, 0x0108},
             {Opcode.SMSG_MOVE_UPDATE, 0x1425},
             {Opcode.SMSG_QUEST_GIVER_OFFER_REWARD_MESSAGE, 0x4583},
             {Opcode.SMSG_QUEST_GIVER_REQUEST_ITEMS, 0x0525},
