@@ -161,6 +161,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_MOVE_SPLINE_SET_FLIGHT_SPEED, 0x0E71},
+            {Opcode.SMSG_MOVE_SPLINE_SET_SWIM_SPEED, 0x0CD1},
+            {Opcode.SMSG_MOVE_SPLINE_SET_RUN_SPEED, 0x1434},
             {Opcode.SMSG_LOOT_RELEASE, 0x653F},
             {Opcode.SMSG_LOOT_MONEY_NOTIFY, 0x2D03},
             {Opcode.SMSG_LOOT_REMOVED, 0x2DBB},
