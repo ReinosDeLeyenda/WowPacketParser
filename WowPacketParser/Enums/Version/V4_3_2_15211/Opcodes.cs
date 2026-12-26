@@ -136,6 +136,7 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_MOVE_UPDATE, 0x1425},
             {Opcode.SMSG_QUEST_GIVER_OFFER_REWARD_MESSAGE, 0x4583},
             {Opcode.SMSG_QUEST_GIVER_REQUEST_ITEMS, 0x0525},
             {Opcode.SMSG_ACCOUNT_DATA_TIMES, 0x058B},
