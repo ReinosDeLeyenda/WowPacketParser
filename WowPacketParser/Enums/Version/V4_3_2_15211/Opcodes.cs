@@ -21,6 +21,7 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.CMSG_ZONEUPDATE, 0x4563},
             {Opcode.CMSG_SET_SELECTION, 0x2D41},
             {Opcode.CMSG_QUEST_GIVER_REQUEST_REWARD, 0x0D2D},
             {Opcode.CMSG_QUEST_GIVER_COMPLETE_QUEST, 0x2D11},
