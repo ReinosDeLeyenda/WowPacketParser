@@ -1849,7 +1849,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadSingle("Vertical Speed");
         }
 
-        [Parser(Opcode.MSG_MOVE_TIME_SKIPPED)]
+        [Parser(Opcode.MSG_MOVE_TIME_SKIPPED, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.MSG_MOVE_TIME_SKIPPED, ClientVersionBuild.V4_3_3_15354)]
         public static void HandleMoveTimeSkippedMsg(Packet packet)
         {
             packet.ReadPackedGuid("Guid");
