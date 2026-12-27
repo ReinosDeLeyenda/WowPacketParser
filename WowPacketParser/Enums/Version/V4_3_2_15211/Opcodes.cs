@@ -21,7 +21,9 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ClientOpcodes = new BiDictionary<Opcode, int>
         {
-            {Opcode.CMSG_LOOT_RELEASE, 0x0549},
+            {Opcode.CMSG_STAND_STATE_CHANGE, 0x6D81},
+            {Opcode.CMSG_LOOT_RELEASE, 0x6D99},
+            {Opcode.CMSG_TAXI_NODE_STATUS_QUERY, 0x0549},
             {Opcode.CMSG_LOOT_MONEY, 0x459D},
             {Opcode.CMSG_AUTOSTORE_LOOT_ITEM, 0x4D31},
             {Opcode.CMSG_LOOT_UNIT, 0x0D21},
@@ -87,7 +89,7 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
             {Opcode.CMSG_GUILD_BANK_DEPOSIT_MONEY, 0x0DEF},
             {Opcode.CMSG_TRAINER_BUY_SPELL, 0x4D57},
             {Opcode.CMSG_GROUP_UNINVITE_GUID, 0x6D05},
-            {Opcode.CMSG_STAND_STATE_CHANGE, 0x2551},
+            {Opcode.CMSG_EMOTE, 0x2551},
             {Opcode.CMSG_SET_FACTION_AT_WAR, 0x2567},
             {Opcode.CMSG_SET_FACTION_INACTIVE, 0x0D6B},
             {Opcode.CMSG_SET_WATCHED_FACTION, 0x059D},
@@ -161,10 +163,11 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_LOOT_RELEASE, 0x4D6D},
             {Opcode.SMSG_MOVE_SPLINE_SET_FLIGHT_SPEED, 0x0E71},
             {Opcode.SMSG_MOVE_SPLINE_SET_SWIM_SPEED, 0x0CD1},
             {Opcode.SMSG_MOVE_SPLINE_SET_RUN_SPEED, 0x1434},
-            {Opcode.SMSG_LOOT_RELEASE, 0x653F},
+            {Opcode.SMSG_TAXI_NODE_STATUS, 0x653F},
             {Opcode.SMSG_LOOT_MONEY_NOTIFY, 0x2D03},
             {Opcode.SMSG_LOOT_REMOVED, 0x2DBB},
             {Opcode.SMSG_LOOT_RESPONSE, 0x0DFD},
