@@ -558,7 +558,8 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleResetCompressionContext(Packet packet)
         {
             packet.ReadInt32("Unk?");
-            packet.ResetInflateStream();
+            if (ClientVersion.Build != ClientVersionBuild.V4_3_0_15005 && ClientVersion.Build != ClientVersionBuild.V4_3_0a_15050)
+                packet.ResetInflateStream(); // 4.3.0 resets while reading
         }
     }
 }
