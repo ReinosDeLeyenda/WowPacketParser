@@ -1776,7 +1776,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32<MapId>("Transport Map ID");
         }
 
-        [Parser(Opcode.SMSG_TRANSFER_PENDING, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_4_15595)]
+        [Parser(Opcode.SMSG_TRANSFER_PENDING, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_TRANSFER_PENDING, ClientVersionBuild.V4_3_3_15354, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleTransferPending430(Packet packet)
         {
             var bit1 = packet.ReadBit();
@@ -1969,7 +1970,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.WriteGuid("Guid", guid);
         }
 
-        [Parser(Opcode.SMSG_SET_PLAY_HOVER_ANIM)]
+        [Parser(Opcode.SMSG_SET_PLAY_HOVER_ANIM, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_SET_PLAY_HOVER_ANIM, ClientVersionBuild.V4_3_3_15354)]
         public static void HandlePlayHoverAnim(Packet packet)
         {
             var guid = new byte[8];

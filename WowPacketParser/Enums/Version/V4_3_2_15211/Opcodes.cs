@@ -300,7 +300,7 @@ namespace WowPacketParser.Enums.Version.V4_3_2_15211
             {Opcode.CMSG_CHAT_JOIN_CHANNEL, 0x2241},
             {Opcode.CMSG_CHAT_LEAVE_CHANNEL, 0x2800},
             {Opcode.CMSG_LOGOUT_CANCEL, 0x2509},
-            {Opcode.CMSG_LOG_DISCONNECT, 0x4019},
+            {Opcode.CMSG_WARDEN_DATA, 0x4019},
             {Opcode.CMSG_CHAT_MESSAGE_CHANNEL, 0x28C1},
             {Opcode.CMSG_CHAT_MESSAGE_SAY, 0x22E0},
             {Opcode.CMSG_CHAT_MESSAGE_YELL, 0x2260},

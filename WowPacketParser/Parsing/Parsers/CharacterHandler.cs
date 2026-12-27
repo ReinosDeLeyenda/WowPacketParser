@@ -1164,7 +1164,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadUInt32("Total Count");
         }
 
-        [Parser(Opcode.SMSG_UPDATE_CURRENCY, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_4_15595)]
+        [Parser(Opcode.SMSG_UPDATE_CURRENCY, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_UPDATE_CURRENCY, ClientVersionBuild.V4_3_3_15354, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleUpdateCurrency430(Packet packet)
         {
             packet.ReadInt32("Currency ID");

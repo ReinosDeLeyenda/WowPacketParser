@@ -1429,7 +1429,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.WriteGuid("Guid", guid);
         }
 
-        [Parser(Opcode.SMSG_MISSILE_CANCEL)] // 4.3.4
+        [Parser(Opcode.SMSG_MISSILE_CANCEL, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_MISSILE_CANCEL, ClientVersionBuild.V4_3_3_15354)] // 4.3.4
         public static void HandleMissileCancel(Packet packet)
         {
             var guid = new byte[8];
