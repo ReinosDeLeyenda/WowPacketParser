@@ -175,17 +175,17 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ITEM_PUSH_RESULT)]
         public static void HandleItemPushResult(Packet packet)
         {
-            packet.ReadGuid("GUID");
-            packet.ReadUInt32("From NPC");
+            packet.ReadGuid("PlayerGUID");
+            packet.ReadUInt32("Pushed");
             packet.ReadUInt32("Created");
-            packet.ReadUInt32("Unk Uint32");
+            packet.ReadUInt32("DisplayText");
             packet.ReadByte("Slot");
-            packet.ReadInt32("Item Slot");
-            packet.ReadUInt32<ItemId>("Entry");
-            packet.ReadInt32("Suffix Factor");
-            packet.ReadInt32("Random Property ID");
-            packet.ReadUInt32("Count");
-            packet.ReadUInt32("Count of Items in inventory");
+            packet.ReadInt32("SlotInBag");
+            packet.ReadUInt32<ItemId>("ItemID");
+            packet.ReadInt32("RandomPropertiesSeed");
+            packet.ReadInt32("RandomPropertiesID");
+            packet.ReadUInt32("Quantity");
+            packet.ReadUInt32("QuantityInInventory");
         }
 
         [Parser(Opcode.SMSG_ITEM_ENCHANT_TIME_UPDATE)]
@@ -206,11 +206,20 @@ namespace WowPacketParser.Parsing.Parsers
 
         [Parser(Opcode.CMSG_GET_ITEM_PURCHASE_DATA)]
         [Parser(Opcode.SMSG_READ_ITEM_RESULT_OK)]
-        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
         [Parser(Opcode.CMSG_ITEM_PURCHASE_REFUND)]
         public static void HandleReadItem(Packet packet)
         {
             packet.ReadGuid("Item GUID");
+        }
+
+        [Parser(Opcode.SMSG_READ_ITEM_RESULT_FAILED)]
+        public static void HandleReadItemResultFailed(Packet packet)
+        {
+            packet.ReadGuid("Item");
+
+            var reason = packet.ReadByteE<ReadItemFailedReason>("Subcode");
+            if (reason == ReadItemFailedReason.Translating)
+                packet.ReadUInt32("Delay");
         }
 
         [Parser(Opcode.SMSG_ITEM_REFUND_INFO_RESPONSE, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_4_15595)]
@@ -260,11 +269,23 @@ namespace WowPacketParser.Parsing.Parsers
             packet.WriteGuid("Item Guid", guid);
         }
 
-        [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_2_2_14545)]
+        [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_1_13164)]
         public static void HandleItemRefundResult(Packet packet)
         {
-            packet.ReadGuid("Item Guid");
-            packet.ReadInt32("Error ID");
+            packet.ReadGuid("ItemGUID");
+
+            var error = packet.ReadInt32E<ItemPurchaseRefundResult>("Result");
+            if (error != ItemPurchaseRefundResult.Ok)
+                return;
+
+            packet.ReadUInt32("Money");
+            packet.ReadUInt32("HonorPoints");
+            packet.ReadUInt32("ArenaPoints");
+            for (var i = 0; i < 5; ++i)
+            {
+                packet.ReadInt32<ItemId>("ItemID", "Items", i);
+                packet.ReadInt32("ItemCount", "Items", i);
+            }
         }
 
         [Parser(Opcode.SMSG_ITEM_PURCHASE_REFUND_RESULT, ClientVersionBuild.V4_2_2_14545, ClientVersionBuild.V4_3_0_15005)]
@@ -377,23 +398,23 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_BUY_FAILED)]
         public static void HandleBuyFailed(Packet packet)
         {
-            packet.ReadGuid("Vendor GUID");
-            packet.ReadUInt32<ItemId>("Entry");
-            if (ClientVersion.RemovedInVersion(ClientVersionBuild.V4_2_2_14545))
-                packet.ReadInt32("Param");
+            packet.ReadGuid("VendorGUID");
+            packet.ReadUInt32("Muid");
             packet.ReadByteE<BuyResult>("Result");
         }
 
         [Parser(Opcode.CMSG_BUY_ITEM_IN_SLOT)]
         public static void HandleBuyItemInSlot(Packet packet)
         {
-            packet.ReadGuid("Vendor GUID");
-            packet.ReadUInt32<ItemId>("Entry");
-            packet.ReadUInt32("Slot");
-            packet.ReadUInt32("Count");
-            packet.ReadGuid("Bag GUID");
-            packet.ReadByte("Bag Slot");
-            packet.ReadByte("Count");
+            packet.ReadGuid("VendorGUID");
+            packet.ReadUInt32<ItemId>("ItemID");
+            packet.ReadUInt32("Muid");
+            packet.ReadGuid("ContainerGUID");
+            packet.ReadByte("Slot");
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_1_0_9767))
+                packet.ReadUInt32("Quantity");
+            else
+                packet.ReadByte("Quantity");
         }
 
         [Parser(Opcode.CMSG_AUTOSTORE_BANK_ITEM)]
