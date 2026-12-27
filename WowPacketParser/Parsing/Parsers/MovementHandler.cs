@@ -476,7 +476,7 @@ namespace WowPacketParser.Parsing.Parsers
             var flags = packet.ReadInt32E<SplineFlag422>("Spline Flags");
             monsterMove.Flags = flags.ToUniversal();
 
-            if (flags.HasAnyFlag(SplineFlag422.AnimationTier))
+            if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211 ? ((uint)flags & 0x01000000u) != 0 : flags.HasAnyFlag(SplineFlag422.AnimationTier))
             {
                 monsterMove.AnimTier = (uint)packet.ReadByteE<MovementAnimationState>("AnimTier");
                 packet.ReadInt32("TierTransStartTime");
@@ -484,7 +484,7 @@ namespace WowPacketParser.Parsing.Parsers
 
             monsterMove.MoveTime = (uint)packet.ReadInt32("Move Time");
 
-            if (flags.HasAnyFlag(SplineFlag422.Parabolic))
+            if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211 ? ((uint)flags & 0x02000000u) != 0 : flags.HasAnyFlag(SplineFlag422.Parabolic))
             {
                 monsterMove.Jump = new();
                 monsterMove.Jump.Gravity = packet.ReadSingle("JumpGravity");
@@ -493,7 +493,7 @@ namespace WowPacketParser.Parsing.Parsers
 
             double distance = 0;
 
-            if (flags.HasAnyFlag(SplineFlag422.UncompressedPath))
+            if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211 ? ((uint)flags & 0x00400000u) != 0 : flags.HasAnyFlag(SplineFlag422.UncompressedPath))
             {
                 var waypoints = packet.ReadInt32("PointsCount");
 
