@@ -933,7 +933,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadUInt32("SpellVisualKit ID");
         }
 
-        [Parser(Opcode.SMSG_PLAY_SPELL_VISUAL_KIT, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_4_15595)]
+        [Parser(Opcode.SMSG_PLAY_SPELL_VISUAL_KIT, ClientVersionBuild.V4_3_0_15005, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_PLAY_SPELL_VISUAL_KIT, ClientVersionBuild.V4_3_3_15354, ClientVersionBuild.V4_3_4_15595)]
         public static void HandleCastVisualKit430(Packet packet)
         {
             packet.ReadUInt32("SpellVisualKit ID");
@@ -1386,7 +1387,8 @@ namespace WowPacketParser.Parsing.Parsers
             }
         }
 
-        [Parser(Opcode.SMSG_AURA_POINTS_DEPLETED)]
+        [Parser(Opcode.SMSG_AURA_POINTS_DEPLETED, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_2_15211)]
+        [Parser(Opcode.SMSG_AURA_POINTS_DEPLETED, ClientVersionBuild.V4_3_3_15354)]
         public static void HandleAuraPointsDepleted(Packet packet)
         {
             var guid = packet.StartBitStream(2, 4, 1, 7, 5, 0, 3, 6);
