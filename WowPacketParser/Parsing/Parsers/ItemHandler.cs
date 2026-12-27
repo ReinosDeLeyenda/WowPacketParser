@@ -848,7 +848,15 @@ namespace WowPacketParser.Parsing.Parsers
         {
             var size = packet.ReadUInt32("Size");
             if (size == 0)
+            {
+                if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211)
+                {
+                    packet.ReadUInt32("Type");
+                    packet.ReadInt32("Entry");
+                    packet.ReadTime("Hotfix date");
+                }
                 return;
+            }
 
             if (size == 32)
             {
@@ -1006,8 +1014,17 @@ namespace WowPacketParser.Parsing.Parsers
             }
 
             packet.ReadUInt32("Type");
-            packet.ReadTime("Hotfix date");
-            var itemId = packet.ReadUInt32<ItemId>("Entry");
+            uint itemId;
+            if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211)
+            {
+                itemId = packet.ReadUInt32<ItemId>("Entry");
+                packet.ReadTime("Hotfix date");
+            }
+            else
+            {
+                packet.ReadTime("Hotfix date");
+                itemId = packet.ReadUInt32<ItemId>("Entry");
+            }
 
             packet.AddSniffData(StoreNameType.Item, (int)itemId, "DB_REPLY");
         }
