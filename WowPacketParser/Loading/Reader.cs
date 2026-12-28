@@ -32,41 +32,11 @@ namespace WowPacketParser.Loading
         private int _packetNum;
         private int _count;
 
-        private static bool UsesCompressionFlag =>
-            ClientVersion.Build == ClientVersionBuild.V4_3_0_15005 ||
-            ClientVersion.Build == ClientVersionBuild.V4_3_0a_15050;
-
-        // 4.3.0 clients: opcode | 0x8000 = uint32 size + zlib chunk of a per-connection stream.
-        // Must run while reading, because every chunk depends on the previous ones.
-        private static Packet Decompress(Packet packet)
-        {
-            if (packet == null || !UsesCompressionFlag || packet.Direction != Direction.ServerToClient)
-                return packet;
-
-            if ((packet.Opcode & 0x8000) != 0 && packet.BaseStream.Length >= 4)
-            {
-                var size = packet.ReadInt32();
-                if (size < 0 || size > 0x7FFFFF)
-                {
-                    packet.BaseStream.Position = 0;
-                    return packet;
-                }
-
-                packet.Opcode &= 0x7FFF;
-                packet = packet.Inflate(size);
-            }
-
-            if (packet.Opcode == Opcodes.GetOpcode(Opcode.SMSG_RESET_COMPRESSION_CONTEXT, Direction.ServerToClient))
-                packet.ResetInflateStream();
-
-            return packet;
-        }
-
         public bool TryRead(out Packet packet)
         {
             try
             {
-                packet = Decompress(PacketReader.Read(_packetNum++, FileName));
+                packet = PacketReader.Read(_packetNum++, FileName);
                 if (packet == null)
                     return false; // continue
                 
@@ -112,7 +82,7 @@ namespace WowPacketParser.Loading
                 int packetNum = 0, count = 0;
                 while (reader.CanRead())
                 {
-                    var packet = Decompress(reader.Read(packetNum++, fileName));
+                    var packet = reader.Read(packetNum++, fileName);
                     if (packet == null)
                         continue;
 
