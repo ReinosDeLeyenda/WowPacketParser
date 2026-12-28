@@ -732,7 +732,8 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadUInt32("Life Time Kills");
         }
 
-        [Parser(Opcode.SMSG_INSPECT_HONOR_STATS)]
+        [Parser(Opcode.SMSG_INSPECT_HONOR_STATS, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_0_15005)]
+        [Parser(Opcode.SMSG_INSPECT_HONOR_STATS, ClientVersionBuild.V4_3_2_15211)]
         public static void HandleInspectHonorStats434(Packet packet)
         {
             var guid = packet.StartBitStream(4, 3, 6, 2, 5, 0, 7, 1);
