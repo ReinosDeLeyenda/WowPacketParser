@@ -870,6 +870,13 @@ namespace WowPacketParser.Parsing.Parsers
             var size = packet.ReadUInt32("Size");
             if (size == 0)
             {
+                if (ClientVersion.Build == ClientVersionBuild.V4_3_0_15005 || ClientVersion.Build == ClientVersionBuild.V4_3_0a_15050)
+                {
+                    // 4.3.0: type, date, entry
+                    packet.ReadUInt32("Type");
+                    packet.ReadTime("Hotfix date");
+                    packet.ReadInt32("Entry");
+                }
                 if (ClientVersion.Build == ClientVersionBuild.V4_3_2_15211)
                 {
                     packet.ReadUInt32("Type");
