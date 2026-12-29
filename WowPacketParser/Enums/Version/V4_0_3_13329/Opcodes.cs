@@ -865,7 +865,7 @@ namespace WowPacketParser.Enums.Version.V4_0_3_13329
             {Opcode.SMSG_LOOT_ALL_PASSED, 0x8E54}, // (0x83B1)(0x029E) //
             {Opcode.SMSG_LOOT_CLEAR_MONEY, 0xF77E}, // (0xA2B0)(0x0165) //
             {Opcode.SMSG_LOOT_ITEM_NOTIFY, 0x765D}, // (0xEA3D)(0x0164) //
-            {Opcode.SMSG_LOOT_LIST, 0xCE7D}, // (0x0BD1)(0x03F9) //
+            {Opcode.SMSG_AURA_UPDATE, 0xCE7D}, // (0x0BD1)(0x03F9) //
             {Opcode.SMSG_LOOT_MASTER_LIST, 0x645C}, // (0x2A91)(0x02A4) //
             {Opcode.SMSG_LOOT_MONEY_NOTIFY, 0xD57F}, // (0x2A9C)(0x0163) //
             {Opcode.SMSG_LOOT_RELEASE, 0xB67F}, // (0x4B58)(0x0161) //
@@ -1067,16 +1067,16 @@ namespace WowPacketParser.Enums.Version.V4_0_3_13329
             {Opcode.SMSG_SPELL_COOLDOWN, 0xE555}, // (0x2394)(0x0134) //
             {Opcode.SMSG_SPELL_DAMAGE_SHIELD, 0x855E}, // (0x22B1)(0x024F) //
             {Opcode.SMSG_SPELL_DELAYED, 0x9675}, // (0xA21C)(0x01E2) //
-            {Opcode.SMSG_SPELL_DISPELL_LOG, 0x3C56}, // (0xC2D9)(0x027B) //
-            {Opcode.SMSG_SPELL_ENERGIZE_LOG, 0x8C5D}, // (0x22FC)(0x0151) //
+            {Opcode.SMSG_SPELL_ENERGIZE_LOG, 0x3C56}, // (0xC2D9)(0x027B) //
+            {Opcode.SMSG_SPELL_HEAL_LOG, 0x8C5D}, // (0x22FC)(0x0151) //
             {Opcode.SMSG_SPELL_EXECUTE_LOG, 0x1674}, // (0x43FC)(0x024C) //
             {Opcode.SMSG_SPELL_FAILED_OTHER, 0x0D54}, // (0x4BBC)(0x02A6) //
             {Opcode.SMSG_SPELL_FAILURE, 0x5657}, // (0x4298)(0x0133) //
             {Opcode.SMSG_SPELL_GO, 0xE654}, // (0x0B3C)(0x0132) //
-            {Opcode.SMSG_SPELL_HEAL_LOG, 0x9D7D}, // (0x437C)(0x0150) //
+            {Opcode.SMSG_SPELL_NON_MELEE_DAMAGE_LOG, 0x9D7D}, // (0x437C)(0x0150) //
             {Opcode.SMSG_SPELL_INSTAKILL_LOG, 0x3E5F}, // (0x8370)(0x032F) //
             {Opcode.SMSG_SPELL_MISS_LOG, 0x2476}, // (0x0A78)(0x024B) //
-            {Opcode.SMSG_SPELL_NON_MELEE_DAMAGE_LOG, 0xA656}, // (0x831C)(0x0250) //
+            //{Opcode.SMSG_SPELL_NON_MELEE_DAMAGE_LOG, 0xA656}, // (0x831C)(0x0250) //
             {Opcode.SMSG_SPELL_OR_DAMAGE_IMMUNE, 0x247F}, // (0x63F5)(0x0263) //
             {Opcode.SMSG_SPELL_START, 0x7C75}, // (0xAADD)(0x0131) //
             {Opcode.SMSG_SPELL_STEAL_LOG, 0x9F74}, // (0x2235)(0x0333) //
@@ -1095,8 +1095,8 @@ namespace WowPacketParser.Enums.Version.V4_0_3_13329
             {Opcode.SMSG_TALENTS_INVOLUNTARILY_RESET, 0x4E54}, // (0x0215)(0x04FA) //NT_TALENTS_INVOLUNTARILY_RESET
             {Opcode.SMSG_TAXI_NODE_STATUS, 0x6F76}, // (0xA330)(0x01AB) //
             {Opcode.SMSG_TEXT_EMOTE, 0x5F57}, // (0x83D8)(0x0105) //
-            {Opcode.SMSG_THREAT_CLEAR, 0x4E5F}, // (0x43DD)(0x0485) //
-            {Opcode.SMSG_THREAT_REMOVE, 0x3F7E}, // (0x623D)(0x0484) //
+            {Opcode.SMSG_THREAT_UPDATE, 0x4E5F}, // (0x43DD)(0x0485) //
+            {Opcode.SMSG_HIGHEST_THREAT_UPDATE, 0x3F7E}, // (0x623D)(0x0484) //
             //{Opcode.SMSG_THREAT_UPDATE, 0x4E5F}, // (0xEB5C)(0x0483) //
             {Opcode.SMSG_TIME_SYNC_REQUEST, 0X6F5E}, // (0xA318)(0x0390) //
             {Opcode.SMSG_TITLE_EARNED, 0x420B}, // (0x0B91)(0x0373) //

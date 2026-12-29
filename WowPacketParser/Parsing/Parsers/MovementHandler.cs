@@ -94,7 +94,7 @@ namespace WowPacketParser.Parsing.Parsers
                 info.Flags2.HasAnyFlag(MovementFlag2.AlwaysAllowPitching))
                 packet.ReadSingle("Swim Pitch", index);
 
-            if (ClientVersion.AddedInVersion(ClientType.Cataclysm))
+            if (ClientVersion.AddedInVersion(ClientType.Cataclysm) && ClientVersion.AddedInVersion(ClientVersionBuild.V4_0_6_13596))
             {
                 if (info.Flags2.HasAnyFlag(MovementFlag2.InterpolateTurning))
                 {
