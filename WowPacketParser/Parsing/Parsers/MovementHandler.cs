@@ -303,7 +303,7 @@ namespace WowPacketParser.Parsing.Parsers
 
             double distance = 0;
 
-            if (flags.HasAnyFlag(SplineFlag.Flying | SplineFlag.CatmullRom))
+            if ((ClientVersion.Build == ClientVersionBuild.V4_0_6_13596 || ClientVersion.Build == ClientVersionBuild.V4_0_6a_13623) ? ((uint)flags & 0x40000000u) != 0 : flags.HasAnyFlag(SplineFlag.Flying | SplineFlag.CatmullRom))
             {
                 var waypoints = packet.ReadInt32("PointsCount");
                 var start = pos;
