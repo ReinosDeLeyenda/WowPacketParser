@@ -34,6 +34,14 @@ namespace WowPacketParser.Enums.Version.V5_0_5_16048
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_CATEGORY_COOLDOWN, 0x0F25},
+            {Opcode.SMSG_SERVER_PERF, 0x0E8D},
+            {Opcode.SMSG_NOTIFICATION, 0x0E0F},
+            {Opcode.SMSG_DUMP_RIDE_TICKETS_RESPONSE, 0x0BF9},
+            {Opcode.SMSG_DB_REPLY, 0x0B8B},
+            {Opcode.SMSG_GUILD_KNOWN_RECIPES, 0x0B7E},
+            {Opcode.SMSG_MOVE_KNOCK_BACK, 0x0A79},
+            {Opcode.SMSG_DISPLAY_GAME_ERROR, 0x0A63},
             {Opcode.SMSG_ADDON_INFO, 0x09C6},
             {Opcode.SMSG_AURA_UPDATE, 0x08AB},
             {Opcode.SMSG_AURA_UPDATE_ALL, 0x0DDA},
