@@ -157,6 +157,8 @@ namespace WowPacketParser.Enums.Version
                         return infoDict.Values[index].Name;
 
                     index = ~index - 1;
+                    if (index < 0)
+                        return field.ToString(CultureInfo.InvariantCulture);
                     var start = infoDict.Keys[index];
                     return infoDict.Values[index].Name + " + " + (field - start);
                 }

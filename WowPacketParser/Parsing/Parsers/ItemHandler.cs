@@ -1058,7 +1058,8 @@ namespace WowPacketParser.Parsing.Parsers
         }
 
         [HasSniffData]
-        [Parser(Opcode.SMSG_DB_REPLY, ClientVersionBuild.V4_3_4_15595)]
+        [Parser(Opcode.SMSG_DB_REPLY, ClientVersionBuild.V4_3_4_15595, ClientVersionBuild.V5_0_5_16048)]
+        [Parser(Opcode.SMSG_DB_REPLY, ClientVersionBuild.V5_1_0_16309)]
         public static void HandleDBReply434(Packet packet)
         {
             var id = packet.ReadInt32("Entry");

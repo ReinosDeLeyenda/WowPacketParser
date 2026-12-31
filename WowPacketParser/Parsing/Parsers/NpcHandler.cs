@@ -559,7 +559,7 @@ namespace WowPacketParser.Parsing.Parsers
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_3_3_11685))
                 packet.ReadUInt32E<QuestFlags>("Flags", idx);
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_1_0_16309))
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_0_5_16048))
                 packet.ReadUInt32E<QuestFlagsEx>("FlagsEx", idx);
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_3_3_11685))

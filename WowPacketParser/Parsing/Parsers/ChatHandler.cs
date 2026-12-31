@@ -169,7 +169,7 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadInt32("Text Length");
             text.Text = packet.ReadCString("Text");
 
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_1_0_16309))
+            if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_0_5_16048))
                 packet.ReadInt16E<ChatTag>("Chat Tag");
             else
                 packet.ReadByteE<ChatTag>("Chat Tag");

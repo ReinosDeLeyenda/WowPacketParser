@@ -773,7 +773,7 @@ namespace WowPacketParser.Parsing.Parsers
             {
                 if (flags.HasAnyFlag(CastFlag.PredictedPower))
                 {
-                    if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_1_0_16309))
+                    if (ClientVersion.AddedInVersion(ClientVersionBuild.V5_0_5_16048))
                     {
                         var count = packet.ReadUInt32("Modified Power Count");
                         for (var i = 0; i < count; i++)
