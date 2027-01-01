@@ -411,14 +411,13 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadByte("Slot");
         }
 
-        [Parser(Opcode.SMSG_REPORT_PVP_AFK_RESULT)]
+        [Parser(Opcode.SMSG_REPORT_PVP_PLAYER_AFK_RESULT)]
         public static void HandleReportPvPAFKResult(Packet packet)
         {
-            // First three bytes = result, 5 -> enabled, else except 6 -> disabled
-            packet.ReadByte("Unk byte");
-            packet.ReadByte("Unk byte");
-            packet.ReadByte("Unk byte");
-            packet.ReadGuid("Unk guid");
+            packet.ReadByteE<ReportPvPAFKResult>("Result");
+            packet.ReadByte("NumBlackMarksOnOffender");
+            packet.ReadByte("NumPlayersIHaveReported");
+            packet.ReadGuid("Offender");
         }
 
         [Parser(Opcode.SMSG_BATTLEFIELD_STATUS_QUEUED, ClientVersionBuild.Zero, ClientVersionBuild.V4_2_2_14545)]
@@ -828,10 +827,10 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.Zero, ClientVersionBuild.V4_0_6a_13623)]
         public static void HandleArenaTeamCommandResult(Packet packet)
         {
-            packet.ReadUInt32("Action"); // FIXME: Use enum
+            packet.ReadUInt32E<ArenaTeamCommandType>("Command");
             packet.ReadCString("Team Name");
             packet.ReadCString("Player Name");
-            packet.ReadUInt32("ErrorId"); // FIXME: Use enum
+            packet.ReadUInt32E<ArenaCommandResult>("Result");
         }
 
         [Parser(Opcode.SMSG_ARENA_TEAM_COMMAND_RESULT, ClientVersionBuild.V4_0_6a_13623, ClientVersionBuild.V4_3_4_15595)]
@@ -845,7 +844,10 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_ARENA_TEAM_EVENT)]
         public static void HandleArenaTeamEvent(Packet packet)
         {
-            packet.ReadByteE<ArenaEvent>("Event");
+            if (ClientVersion.AddedInVersion(ClientType.Cataclysm))
+                packet.ReadByteE<ArenaEvent4>("Event");
+            else
+                packet.ReadByteE<ArenaEvent>("Event");
             var count = packet.ReadByte("Count");
             for (var i = 0; i < count; ++i)
                 packet.ReadCString("Param", i);
