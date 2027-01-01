@@ -1,7 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Diagnostics.CodeAnalysis;
 using System.Globalization;
 using System.Linq;
+using System.Text;
 using WowPacketParser.Enums;
 using WowPacketParser.Enums.Version;
 using WowPacketParser.Misc;
@@ -42,7 +44,7 @@ namespace WowPacketParser.Parsing.Parsers
             var count = packet.ReadUInt32("Count");
             for (var i = 0; i < count; ++i)
             {
-                packet.ReadByte("Rune Type");
+                packet.ReadByteE<RuneType>("Rune Type");
                 packet.ReadByte("Cooldown Time");
             }
         }
@@ -51,7 +53,7 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleConvertRune(Packet packet)
         {
             packet.ReadByte("Index");
-            packet.ReadByte("New Rune Type");
+            packet.ReadByteE<RuneType>("New Rune Type");
         }
 
         [Parser(Opcode.SMSG_ADD_RUNE_POWER)]
@@ -400,9 +402,17 @@ namespace WowPacketParser.Parsing.Parsers
             }
 
             if (targetFlags.HasAnyFlag(TargetFlag.NameString))
-                packet.ReadCString("Target String");
+                ReadTargetString(packet);
 
             return targetFlags;
+        }
+
+        private static void ReadTargetString(Packet packet)
+        {
+            // Fixed size buffer, anything after the null terminator is garbage
+            var bytes = packet.ReadBytes(128);
+            var end = Array.IndexOf(bytes, (byte)0);
+            packet.AddValue("Target String", Encoding.UTF8.GetString(bytes, 0, end < 0 ? bytes.Length : end));
         }
 
         public static void HandleSpellMissileAndMove(Packet packet) // 4.3.4
@@ -411,6 +421,10 @@ namespace WowPacketParser.Parsing.Parsers
             packet.ReadSingle("Missile speed");
             if (ClientVersion.RemovedInVersion(ClientType.Cataclysm))
             {
+                var hasMovement = packet.ReadBool("Has Movement Data");
+                if (!hasMovement)
+                    return;
+
                 var opcode = packet.ReadInt32();
                 // None length is recieved, so we have to calculate the remaining bytes.
                 var remainingLength = packet.Length - packet.Position;
@@ -767,7 +781,7 @@ namespace WowPacketParser.Parsing.Parsers
             }
 
             if (targetFlags.HasAnyFlag(TargetFlag.NameString))
-                packet.ReadCString("Target String");
+                ReadTargetString(packet);
 
             if (ClientVersion.AddedInVersion(ClientVersionBuild.V3_0_2_9056))
             {
@@ -1120,6 +1134,7 @@ namespace WowPacketParser.Parsing.Parsers
 
         [Parser(Opcode.SMSG_BREAK_TARGET)]
         [Parser(Opcode.SMSG_DISMOUNT)]
+        [Parser(Opcode.SMSG_FORCE_DISPLAY_UPDATE)]
         public static void HandleDismount(Packet packet)
         {
             packet.ReadPackedGuid("GUID");
@@ -1136,8 +1151,7 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.SMSG_DISMOUNT_RESULT)]
         public static void HandleDismountResult(Packet packet)
         {
-            if (ClientVersion.AddedInVersion(ClientVersionBuild.V4_3_4_15595)) // Don't know for previous.
-                packet.ReadInt32E<DismountResult>("Result");
+            packet.ReadInt32E<DismountResult>("Result");
         }
 
         [Parser(Opcode.CMSG_GET_MIRROR_IMAGE_DATA)]
@@ -1248,7 +1262,7 @@ namespace WowPacketParser.Parsing.Parsers
         public static void HandleSpellCooldown(Packet packet)
         {
             var guid = packet.ReadGuid("GUID");
-            packet.ReadByte("Unk mask");
+            packet.ReadByteE<SpellCooldownFlag>("Flags");
             while (packet.CanRead())
             {
                 var spellId = packet.ReadUInt32<SpellId>("Spell ID");
