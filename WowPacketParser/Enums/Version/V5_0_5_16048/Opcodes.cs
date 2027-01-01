@@ -34,6 +34,7 @@ namespace WowPacketParser.Enums.Version.V5_0_5_16048
 
         private static readonly BiDictionary<Opcode, int> ServerOpcodes = new BiDictionary<Opcode, int>
         {
+            {Opcode.SMSG_MOVE_UPDATE, 0x0A6F},
             {Opcode.SMSG_CATEGORY_COOLDOWN, 0x0F25},
             {Opcode.SMSG_SERVER_PERF, 0x0E8D},
             {Opcode.SMSG_NOTIFICATION, 0x0E0F},
