@@ -441,7 +441,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             WeatherState state = packet.ReadInt32E<WeatherState>("State");
             float grade = packet.ReadSingle("Grade");
-            byte unk = packet.ReadByte("Unk Byte"); // Type
+            var abrupt = packet.ReadByte("Abrupt");
 
             Storage.WeatherUpdates.Add(new WeatherUpdate
             {
@@ -449,7 +449,7 @@ namespace WowPacketParser.Parsing.Parsers
                 ZoneId = 0, // fixme
                 State = state,
                 Grade = grade,
-                Unk = unk
+                Abrupt = abrupt
             }, packet.TimeSpan);
         }
 
@@ -721,15 +721,16 @@ namespace WowPacketParser.Parsing.Parsers
         [Parser(Opcode.MSG_INSPECT_HONOR_STATS)]
         public static void HandleInspectHonorStats(Packet packet)
         {
-            packet.ReadGuid("GUID");
+            packet.ReadGuid("PlayerGUID");
             if (packet.Direction == Direction.ClientToServer)
                 return;
 
-            packet.ReadByte("Honor Points");
-            packet.ReadUInt32("Kills");
-            packet.ReadUInt32("Today");
-            packet.ReadUInt32("Yesterday");
-            packet.ReadUInt32("Life Time Kills");
+            packet.ReadByte("LifetimeMaxRank");
+            packet.ReadUInt16("TodayHonorableKills");
+            packet.ReadUInt16("YesterdayHonorableKills");
+            packet.ReadUInt32("TodayContribution");
+            packet.ReadUInt32("YesterdayContribution");
+            packet.ReadUInt32("LifetimeHonorableKills");
         }
 
         [Parser(Opcode.SMSG_INSPECT_HONOR_STATS, ClientVersionBuild.Zero, ClientVersionBuild.V4_3_0_15005)]
@@ -838,7 +839,7 @@ namespace WowPacketParser.Parsing.Parsers
         {
             packet.ReadGuid("Summoner GUID");
             packet.ReadInt32<AreaId>("Area ID");
-            packet.ReadTime("Summon Confirm Time");
+            packet.ReadInt32("Summon Confirm Time");
         }
 
         [Parser(Opcode.CMSG_SUMMON_RESPONSE)]

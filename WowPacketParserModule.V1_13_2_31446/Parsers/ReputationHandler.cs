@@ -13,8 +13,8 @@ namespace WowPacketParserModule.V1_13_2_31446.Parsers
         {
             for (var i = 0; i < FactionCount; i++)
             {
-                packet.ReadByteE<FactionFlag>("FactionFlags", i);
-                packet.ReadUInt32E<ReputationRank>("FactionStandings", i);
+                packet.ReadByteE<ReputationFlags>("FactionFlags", i);
+                packet.ReadUInt32("FactionStandings", i);
             }
 
             for (var i = 0; i < FactionCount; i++)

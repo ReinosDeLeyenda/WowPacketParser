@@ -9,8 +9,8 @@ namespace WowPacketParserModule.V11_0_0_55666.Parsers
         public static void ReadFactionData(Packet packet, params object[] idx)
         {
             packet.ReadInt32("FactionID", idx);
-            packet.ReadUInt16E<FactionFlag>("Flags", idx);
-            packet.ReadInt32E<ReputationRank>("Standing", idx);
+            packet.ReadUInt16E<ReputationFlags>("Flags", idx);
+            packet.ReadInt32("Standing", idx);
         }
 
         public static void ReadFactionBonusData(Packet packet, params object[] idx)
