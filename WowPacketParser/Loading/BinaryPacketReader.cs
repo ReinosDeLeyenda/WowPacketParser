@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.IO;
 using System.Net;
 using System.Text;
@@ -30,6 +30,7 @@ namespace WowPacketParser.Loading
         private uint _startTickCount;
         private int _snifferId;
         private short _snifferVersion;
+        private bool _trailingBytes; // WSTC Sniffer v1 appends 4 bytes to every server packet
 
         public BinaryPacketReader(SniffType type, string fileName, Encoding encoding)
         {
@@ -98,6 +99,7 @@ namespace WowPacketParser.Loading
                     _startTickCount = _reader.ReadUInt32();                                 // start tick count
                     additionalLength = _reader.ReadInt32();
                     var optionalData = _reader.ReadBytes(additionalLength);
+                    _trailingBytes = Encoding.ASCII.GetString(optionalData).Contains("WSTC Sniffer v1 developed");
                     if (_snifferId == 'S') // WSTC
                     {
                         // versions 1.5 and older store human readable sniffer description string in header
@@ -324,6 +326,9 @@ namespace WowPacketParser.Loading
             // a missing session key) (only applicable to 335 or earlier)
             if (opcode >= 1312 && (ClientVersion.Build <= ClientVersionBuild.V3_3_5a_12340 && ClientVersion.Build != ClientVersionBuild.Zero))
                 return null;
+
+            if (_trailingBytes && direction == Direction.ServerToClient && data.Length >= 4)
+                Array.Resize(ref data, data.Length - 4);
 
             return new Packet(data, opcode, time, direction, number, writer, Path.GetFileName(fileName))
             {
