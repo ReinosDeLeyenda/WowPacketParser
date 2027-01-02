@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using WowPacketParser.Enums;
 
 namespace WowPacketParser.Misc
@@ -27,7 +27,7 @@ namespace WowPacketParser.Misc
                 HighGuidTypeLegacy.Spell => HighGuidType.Spell,
                 HighGuidTypeLegacy.ChatChannel => HighGuidType.ChatChannel,
                 HighGuidTypeLegacy.Invalid => HighGuidType.Invalid,
-                _ => throw new ArgumentOutOfRangeException(nameof(high), high, "0x" + high.ToString("X"))
+                _ => HighGuidType.Invalid // unknown legacy type
             };
         }
 

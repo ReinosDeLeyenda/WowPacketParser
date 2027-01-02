@@ -130,11 +130,11 @@ namespace WowPacketParserModule.V5_4_2_17658.Parsers
                 response.Models.Add(creature.ModelIDs[i] ?? 0);
             for (int i = 0; i < 2; ++i)
                 response.KillCredits.Add(creature.KillCredits[i] ?? 0);
-            response.Name = creature.Name;
-            response.NameAlt = creature.FemaleName;
-            response.Title = creature.SubName;
-            response.TitleAlt = creature.TitleAlt;
-            response.IconName = creature.IconName;
+            response.Name = creature.Name ?? "";
+            response.NameAlt = creature.FemaleName ?? "";
+            response.Title = creature.SubName ?? "";
+            response.TitleAlt = creature.TitleAlt ?? "";
+            response.IconName = creature.IconName ?? "";
             response.TypeFlags = (uint?)creature.TypeFlags ?? 0;
             response.TypeFlags2 = creature.TypeFlags2 ?? 0;
             response.Type = (int?)creature.Type ?? 0;
